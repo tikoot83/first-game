@@ -1,65 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My First Game</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #111827;
-            font-family: Arial, sans-serif;
-            color: white;
-        }
+    <title>Bring It To Life</title>
 
-        .game {
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 40px;
-        }
-
-        button {
-            padding: 15px 30px;
-            font-size: 20px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            transform: scale(1.05);
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="game">
+    <main class="app">
 
-        <h1>🎮 My First Game</h1>
+        <header class="topbar">
 
-        <p id="message">Click the button!</p>
+            <div>
+                <p class="eyebrow">CREATIVE LAB</p>
+                <h1>Bring It To Life</h1>
+            </div>
 
-        <button onclick="playGame()">
-            CLICK ME
-        </button>
+            <div class="status">
+                <span class="status-dot"></span>
+                DRAWING MODE
+            </div>
 
-    </div>
+        </header>
 
-    <script>
-        function playGame() {
-            document.getElementById("message").textContent =
-                "🎉 You clicked it!";
-        }
-    </script>
+
+        <section class="workspace">
+
+            <div class="canvas-wrapper">
+
+                <canvas id="drawingCanvas"></canvas>
+
+                <div
+                    id="emptyMessage"
+                    class="empty-message"
+                >
+                    Start drawing something...
+                </div>
+
+            </div>
+
+
+            <aside class="controls">
+
+                <div class="control-section">
+
+                    <h2>Brush</h2>
+
+                    <div class="color-row">
+
+                        <input
+                            type="color"
+                            id="colorPicker"
+                            value="#ffffff"
+                        >
+
+                        <span id="colorValue">
+                            #FFFFFF
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-section">
+
+                    <div class="label-row">
+
+                        <h2>Size</h2>
+
+                        <span id="sizeValue">
+                            12 px
+                        </span>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="brushSize"
+                        min="1"
+                        max="80"
+                        value="12"
+                    >
+
+                </div>
+
+
+                <div class="control-section">
+
+                    <h2>Tools</h2>
+
+                    <div class="tool-grid">
+
+                        <button
+                            id="brushButton"
+                            class="tool active"
+                        >
+                            🖌️ Brush
+                        </button>
+
+                        <button
+                            id="eraserButton"
+                            class="tool"
+                        >
+                            🧽 Eraser
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        id="undoButton"
+                        class="secondary"
+                    >
+                        ↩ Undo
+                    </button>
+
+                    <button
+                        id="clearButton"
+                        class="secondary danger"
+                    >
+                        🗑 Clear
+                    </button>
+
+                </div>
+
+
+                <div class="life-button-wrapper">
+
+                    <button
+                        id="animateButton"
+                        class="animate-button"
+                    >
+                        ✨ BRING TO LIFE
+                    </button>
+
+                    <p>
+                        Your drawing will become
+                        an animated creature.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
