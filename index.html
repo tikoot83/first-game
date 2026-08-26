@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My First Game</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111827;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .game {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>🎮 My First Game</h1>
+
+        <p id="message">Click the button!</p>
+
+        <button onclick="playGame()">
+            CLICK ME
+        </button>
+
+    </div>
+
+    <script>
+        function playGame() {
+            document.getElementById("message").textContent =
+                "🎉 You clicked it!";
+        }
+    </script>
+
+</body>
+</html>
